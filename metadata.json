@@ -1,0 +1,5 @@
+{
+  "name": "trip4u",
+  "description": "trip4u: An AI-powered travel assistant that generates personalized tour plans based on user preferences. It provides detailed itineraries, climate information, vehicle suggestions, and a downloadable PDF plan, complete with an integrated AI chatbot for extra tips.",
+  "requestFramePermissions": []
+}
