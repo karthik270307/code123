@@ -1,10 +1,6 @@
 import { GoogleGenAI, Type, Chat, Modality } from "@google/genai";
 import type { UserPreferences, TourPlan, ChatMessage } from '../types';
 
-if (!process.env.API_KEY) {
-    throw new Error("API_KEY environment variable not set");
-}
-
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 const hotelOrRestaurantSchema = {

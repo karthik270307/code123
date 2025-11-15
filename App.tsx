@@ -5,8 +5,11 @@ import { Chatbot } from './components/Chatbot';
 import { SpinnerIcon } from './components/icons/SpinnerIcon';
 import { generateTourPlan } from './services/geminiService';
 import type { TourPlan, UserPreferences } from './types';
+import { AuthPage } from './components/AuthPage'; // Import AuthPage
+import { LogoutIcon } from './components/icons/LogoutIcon'; // Import LogoutIcon
 
 function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false); // Auth state
   const [tourPlan, setTourPlan] = useState<TourPlan | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,6 +29,19 @@ function App() {
     }
   }, []);
 
+  const handleLoginSuccess = () => {
+    setIsAuthenticated(true);
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    setTourPlan(null); // Clear tour plan on logout
+  };
+
+  if (!isAuthenticated) {
+    return <AuthPage onLoginSuccess={handleLoginSuccess} />;
+  }
+
   return (
     <div className="min-h-screen bg-gray-100 font-sans text-gray-800">
       <header className="bg-white shadow-md sticky top-0 z-20">
@@ -34,7 +50,16 @@ function App() {
             <h1 className="text-2xl font-bold text-blue-600">
               trip<span className="text-pink-500">4u</span>
             </h1>
-            <p className="text-sm text-gray-500 hidden md:block">Your AI-Powered Travel Companion</p>
+            <div className="flex items-center gap-4">
+              <p className="text-sm text-gray-500 hidden md:block">Your AI-Powered Travel Companion</p>
+              <button 
+                onClick={handleLogout}
+                className="p-2 rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
+                aria-label="Logout"
+              >
+                <LogoutIcon />
+              </button>
+            </div>
           </div>
         </div>
       </header>
